@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BalancedBites – Nutrition & Wellness | Zirakpur</title>
+  <meta name="description" content="BalancedBites – Premium Nutrition & Dietary Supplements Distributor in Zirakpur. Expert dietitian consultations, Herbalife products, weight loss programs." />
+
+  <!-- ✅ PASTE YOUR GOOGLE ANALYTICS CODE HERE -->
+  <!-- Example:
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+
+  <!-- EmailJS SDK – sends form data directly to your email, no backend needed -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    // ✅ STEP 1: Replace with your EmailJS Public Key (from emailjs.com → Account → API Keys)
+    (function(){ emailjs.init({ publicKey: "YOUR_PUBLIC_KEY" }); })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET & VARIABLES ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-deep:   #1a4731;
+      --green-mid:    #2d6a4f;
+      --green-fresh:  #40916c;
+      --green-light:  #74c69d;
+      --cream:        #faf7f0;
+      --cream-dark:   #f0ebe0;
+      --gold:         #c9a84c;
+      --gold-light:   #e8c97a;
+      --text-dark:    #1a1a1a;
+      --text-mid:     #444;
+      --text-light:   #777;
+      --white:        #ffffff;
+      --shadow:       0 8px 40px rgba(26,71,49,0.12);
+      --shadow-hover: 0 20px 60px rgba(26,71,49,0.2);
+      --radius:       16px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26,71,49,0.95);
+      backdrop-filter: blur(12px);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--gold-light); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--green-deep) !important;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--gold-light) !important; color: var(--green-deep) !important; }
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger span { width: 26px; height: 2px; background: white; border-radius: 2px; transition: 0.3s; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--green-deep);
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(64,145,108,0.35) 0%, transparent 65%),
+                  radial-gradient(ellipse at 10% 80%, rgba(201,168,76,0.12) 0%, transparent 50%);
+    }
+    .hero-circles {
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(64,145,108,0.15), rgba(201,168,76,0.1), rgba(64,145,108,0.05));
+      animation: slowspin 30s linear infinite;
+    }
+    @keyframes slowspin { to { transform: rotate(360deg); } }
+    .hero-circles2 {
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      border: 1px solid rgba(116,198,157,0.2);
+      animation: slowspin 20s linear infinite reverse;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 120px 5% 80px;
+      max-width: 680px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeup 0.8s ease both;
+    }
+    .hero-badge::before { content: '✦'; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      animation: fadeup 0.8s 0.15s ease both;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green-light);
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      animation: fadeup 0.8s 0.3s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeup 0.8s 0.45s ease both;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--green-deep);
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.4); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-2px); }
+
+    .hero-stats {
+      position: absolute; bottom: 48px; right: 5%;
+      display: flex; gap: 2rem;
+      animation: fadeup 0.8s 0.6s ease both;
+    }
+    .stat {
+      text-align: center;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 20px 28px;
+      backdrop-filter: blur(8px);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+    @keyframes fadeup {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 5%; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--green-fresh);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 1.25rem;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+      max-width: 580px;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-card-main {
+      background: var(--green-deep);
+      border-radius: 24px;
+      padding: 48px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card-main::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(116,198,157,0.15);
+    }
+    .about-card-main::after {
+      content: '🌿';
+      position: absolute;
+      bottom: 20px; right: 28px;
+      font-size: 4rem;
+      opacity: 0.2;
+    }
+    .about-card-main h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .about-card-main p { color: rgba(255,255,255,0.75); line-height: 1.7; position: relative; }
+    .about-card-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--green-deep);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 50px;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .about-float {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      background: var(--gold);
+      border-radius: 16px;
+      padding: 20px 24px;
+      color: var(--green-deep);
+      font-weight: 600;
+      font-size: 0.85rem;
+      box-shadow: var(--shadow);
+    }
+    .about-float strong { display: block; font-family: var(--font-display); font-size: 1.6rem; }
+
+    .about-text .section-label { margin-top: 0; }
+    .about-features { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .about-feature {
+      display: flex; align-items: flex-start; gap: 16px;
+    }
+    .feature-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--cream);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .feature-text h4 { font-weight: 600; margin-bottom: 4px; color: var(--text-dark); }
+    .feature-text p { font-size: 0.88rem; color: var(--text-light); line-height: 1.5; }
+
+    /* ── SERVICES ── */
+    .services { background: var(--cream); }
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3rem;
+      max-width: 1200px; margin-inline: auto; margin-bottom: 3rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      transition: all 0.35s;
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--green-fresh), var(--green-light));
+      transform: scaleX(0);
+      transition: transform 0.35s;
+      transform-origin: left;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: rgba(64,145,108,0.1); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { font-size: 2.4rem; margin-bottom: 1.25rem; display: block; }
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--green-deep);
+    }
+    .service-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.65; }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green-fresh);
+      text-decoration: none;
+      transition: gap 0.2s;
+    }
+    .service-link:hover { gap: 10px; }
+
+    /* ── PRODUCTS ── */
+    .products { background: var(--white); }
+    .products-inner { max-width: 1200px; margin: 0 auto; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .product-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); background: var(--white); }
+    .product-emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
+    .product-card h4 { font-weight: 600; margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .product-card p { font-size: 0.8rem; color: var(--text-light); line-height: 1.5; }
+    .product-badge {
+      display: inline-block;
+      background: var(--green-fresh);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 50px;
+      margin-top: 0.75rem;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--green-deep); }
+    .testimonials .section-label { color: var(--green-light); }
+    .testimonials .section-title { color: var(--white); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+      max-width: 1200px; margin-inline: auto; margin-top: 3rem;
+    }
+    .testi-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s;
+    }
+    .testi-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+    .testi-stars { color: var(--gold-light); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testi-text {
+      color: rgba(255,255,255,0.82);
+      font-size: 0.92rem;
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1.5rem;
+    }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--green-fresh);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      color: white;
+      font-size: 1rem;
+    }
+    .testi-name { font-weight: 600; color: white; font-size: 0.9rem; }
+    .testi-loc { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+
+    /* ── WHY US ── */
+    .why { background: var(--cream-dark); }
+    .why-inner { max-width: 1200px; margin: 0 auto; }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .why-list { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
+    .why-item {
+      display: flex; gap: 16px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 20px 24px;
+      transition: all 0.3s;
+    }
+    .why-item:hover { transform: translateX(6px); box-shadow: var(--shadow); }
+    .why-num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--green-light);
+      line-height: 1;
+      min-width: 36px;
+    }
+    .why-item h4 { font-weight: 600; margin-bottom: 4px; }
+    .why-item p { font-size: 0.85rem; color: var(--text-light); line-height: 1.5; }
+
+    .why-visual {
+      background: var(--green-mid);
+      border-radius: 24px;
+      padding: 48px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-visual::before {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: rgba(116,198,157,0.15);
+    }
+    .why-visual h3 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .why-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; position: relative; }
+    .why-stat {
+      background: rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+    .why-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .why-stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--white); }
+    .contact-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+    }
+    .contact-info { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact-item {
+      display: flex; gap: 16px; align-items: flex-start;
+    }
+    .contact-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--cream);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .contact-item h4 { font-weight: 600; margin-bottom: 2px; font-size: 0.9rem; }
+    .contact-item p { font-size: 0.85rem; color: var(--text-light); }
+    .contact-item a { color: var(--green-fresh); text-decoration: none; font-size: 0.85rem; }
+
+    .contact-form {
+      background: var(--cream);
+      border-radius: 24px;
+      padding: 40px;
+    }
+    .contact-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid rgba(64,145,108,0.15);
+      border-radius: 10px;
+      background: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--green-fresh); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--green-deep);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .form-submit:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,71,49,0.3); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green-deep);
+      color: rgba(255,255,255,0.7);
+      padding: 60px 5% 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px;
+      max-width: 1200px; margin: 0 auto;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-brand .nav-logo { font-size: 1.8rem; display: block; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 260px; }
+    .footer-socials { display: flex; gap: 10px; margin-top: 1.25rem; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .social-btn:hover { background: var(--green-fresh); }
+    .footer-col h4 {
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem;
+    }
+    .footer-bottom a { color: rgba(255,255,255,0.5); text-decoration: none; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE NAV ── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; background: var(--green-deep); padding: 1.5rem 5%; gap: 1.2rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .hero-stats { display: none; }
+      .about-grid, .why-grid, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+      .services-grid, .testi-grid { grid-template-columns: 1fr 1fr; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .services-grid, .testi-grid, .products-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="nav-logo">Balanced<span>Bites</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#contact" class="nav-cta">Book a Consult</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-circles"></div>
+    <div class="hero-circles2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Zirakpur's Trusted Nutrition Centre</div>
+      <h1>Eat <em>Smarter,</em><br>Live Better</h1>
+      <p>Expert dietitian consultations, premium Herbalife nutrition products, and personalised weight management programs — all under one roof in Zirakpur, Punjab.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book Free Consultation →</a>
+        <a href="#services" class="btn-outline">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Natural Products</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-card-main">
+          <div class="about-card-tag">Est. in Zirakpur</div>
+          <h3>We Balance Nutrition With Your Lifestyle</h3>
+          <p>BalancedBites is a certified nutrition and dietary supplements centre in Zirakpur City. We combine modern nutritional science with Herbalife's globally trusted products to help you reach your health goals — sustainably.</p>
+        </div>
+        <div class="about-float">
+          <strong>500+</strong>
+          Lives Transformed
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">Who We Are</div>
+        <h2 class="section-title">More than just a supplement store</h2>
+        <p class="section-sub">We are certified dietitians, wellness coaches, and Herbalife independent distributors dedicated to building real, lasting health transformations — not quick fixes.</p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="feature-icon">🎓</div>
+            <div class="feature-text">
+              <h4>Certified Dietitians</h4>
+              <p>Our team holds professional nutrition certifications and years of hands-on client experience.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon">🌿</div>
+            <div class="feature-text">
+              <h4>100% Authentic Products</h4>
+              <p>We are authorised Herbalife distributors. Every product is genuine, lab-tested, and safe.</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="feature-icon">📋</div>
+            <div class="feature-text">
+              <h4>Personalised Plans</h4>
+              <p>No two bodies are the same. Every plan is tailored to your medical history, lifestyle, and goals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-header reveal">
+      <div>
+        <div class="section-label">What We Offer</div>
+        <h2 class="section-title">Comprehensive Wellness Services</h2>
+      </div>
+      <p class="section-sub" style="max-width:340px; font-size:0.9rem;">From one-on-one consultations to curated supplement programs, we've got your health covered.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">⚖️</span>
+        <h3>Weight Management</h3>
+        <p>Structured programs using Herbalife meal replacements, supplements, and personalised calorie plans for sustainable weight loss or gain.</p>
+        <a href="#contact" class="service-link">Get Started →</a>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🧬</span>
+        <h3>Dietitian Consultation</h3>
+        <p>One-on-one sessions with our certified dietitian to assess your nutritional status and design a plan aligned with your health condition.</p>
+        <a href="#contact" class="service-link">Book Now →</a>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">💊</span>
+        <h3>Nutrition Supplements</h3>
+        <p>Full range of authentic Herbalife products — protein shakes, teas, vitamins, aloe drinks, and sport nutrition products.</p>
+        <a href="#products" class="service-link">See Products →</a>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🩺</span>
+        <h3>Health Condition Diets</h3>
+        <p>Specialised diet plans for diabetes, PCOD/PCOS, thyroid disorders, high cholesterol, and post-surgery recovery.</p>
+        <a href="#contact" class="service-link">Learn More →</a>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🏃</span>
+        <h3>Sports Nutrition</h3>
+        <p>Fuel your athletic performance with science-backed sport hydration, protein, and recovery supplements.</p>
+        <a href="#contact" class="service-link">Explore →</a>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">👨‍👩‍👧</span>
+        <h3>Family Wellness Programs</h3>
+        <p>Customised nutrition plans for children, pregnant women, elderly, and the whole family — all stages of life.</p>
+        <a href="#contact" class="service-link">Get Started →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="products-inner">
+      <div class="reveal" style="text-align:center; margin-bottom:0;">
+        <div class="section-label" style="text-align:center;">Our Product Range</div>
+        <h2 class="section-title" style="text-align:center;">Premium Herbalife Nutrition</h2>
+        <p class="section-sub" style="margin:0 auto; text-align:center;">Authorised distributor of Herbalife products in Zirakpur. All products are 100% genuine and imported.</p>
+      </div>
+      <div class="products-grid">
+        <div class="product-card reveal">
+          <span class="product-emoji">🥤</span>
+          <h4>Formula 1 Shake</h4>
+          <p>Protein-rich meal replacement shake in multiple flavours. Low calorie, high nutrition.</p>
+          <span class="product-badge">Bestseller</span>
+        </div>
+        <div class="product-card reveal">
+          <span class="product-emoji">🍵</span>
+          <h4>Herbal Tea Concentrate</h4>
+          <p>Energising herbal tea blend that supports metabolism and provides gentle energy boost.</p>
+          <span class="product-badge">Popular</span>
+        </div>
+        <div class="product-card reveal">
+          <span class="product-emoji">🌵</span>
+          <h4>Aloe Concentrate</h4>
+          <p>Soothing aloe vera drink to support digestive wellness and nutrient absorption.</p>
+          <span class="product-badge">Wellness</span>
+        </div>
+        <div class="product-card reveal">
+          <span class="product-emoji">💪</span>
+          <h4>Protein Drink Mix</h4>
+          <p>High-quality whey & casein protein blend. Perfect post-workout recovery drink.</p>
+          <span class="product-badge">Fitness</span>
+        </div>
+        <div class="product-card reveal">
+          <span class="product-emoji">🫀</span>
+          <h4>Multivitamin Complex</h4>
+          <p>Daily vitamins and minerals formula to fill nutritional gaps in your diet.</p>
+          <span class="product-badge">Daily</span>
+        </div>
+        <div class="product-card reveal">
+          <span class="product-emoji">🏋️</span>
+          <h4>Sports Hydration</h4>
+          <p>Electrolyte-rich hydration formula for athletes and active lifestyles.</p>
+          <span class="product-badge">Sport</span>
+        </div>
+        <div class="product-card reveal">
+          <span class="product-emoji">🌸</span>
+          <h4>Cell Activator</h4>
+          <p>Advanced micronutrient supplement to support energy production at the cellular level.</p>
+          <span class="product-badge">Advanced</span>
+        </div>
+        <div class="product-card reveal">
+          <span class="product-emoji">🛡️</span>
+          <h4>Immunity Booster</h4>
+          <p>Vitamin C, zinc, and echinacea complex to strengthen your immune defence.</p>
+          <span class="product-badge">Immunity</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div style="max-width:1200px; margin:0 auto;" class="reveal">
+      <div class="section-label">Client Stories</div>
+      <h2 class="section-title">Real Results, Real People</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I lost 12 kgs in 3 months with BalancedBites' program. The dietitian was incredibly supportive and the Herbalife shakes made it so easy to stay on track. Highly recommend!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div>
+            <div class="testi-name">Priya Sharma</div>
+            <div class="testi-loc">Zirakpur, Punjab</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"As a diabetic, I was struggling to manage my diet. The personalised meal plan here completely changed my blood sugar levels. My HbA1c dropped from 8.2 to 6.4 in 4 months!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Rajesh Kumar</div>
+            <div class="testi-loc">Mohali, Punjab</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The herbal tea and protein shakes have become a part of my daily routine. I feel so much more energetic and my PCOS symptoms have reduced significantly. Amazing team!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Simran Kaur</div>
+            <div class="testi-loc">Chandigarh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS GALLERY -->
+  <section class="results" id="results">
+    <div class="results-inner">
+      <div class="results-header reveal">
+        <div>
+          <div class="section-label">Proof That Works</div>
+          <h2 class="section-title">Real Transformation Results</h2>
+          <p class="section-sub">Before & after journeys from our clients. Every result is real, every story is inspiring.</p>
+        </div>
+        <!-- ✅ OWNER CONTROLS: Upload / Remove images from here -->
+        <div class="gallery-controls">
+          <label for="imageUpload" class="upload-btn" title="Add images from your PC">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Add Images
+          </label>
+          <input type="file" id="imageUpload" multiple accept="image/*" style="display:none" onchange="addImages(event)" />
+          <button class="clear-btn" onclick="clearGallery()" title="Remove all images">✕ Clear All</button>
+        </div>
+      </div>
+
+      <!-- Placeholder shown when no images are added -->
+      <div id="galleryPlaceholder" class="gallery-placeholder reveal">
+        <div class="placeholder-icon">🖼️</div>
+        <h3>No results images yet</h3>
+        <p>Click <strong>"Add Images"</strong> above to upload transformation photos from your PC.<br>Images of any size and ratio are supported — they auto-fit beautifully.</p>
+        <label for="imageUpload" class="upload-btn upload-btn-lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload Transformation Photos
+        </label>
+      </div>
+
+      <!-- Masonry gallery grid -->
+      <div id="galleryGrid" class="gallery-grid" style="display:none"></div>
+
+      <!-- Counter badge -->
+      <div id="galleryCount" class="gallery-count" style="display:none"></div>
+    </div>
+
+    <!-- Lightbox overlay -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+      <button class="lb-close" onclick="closeLightbox()">✕</button>
+      <button class="lb-prev" onclick="event.stopPropagation(); shiftLightbox(-1)">&#8249;</button>
+      <button class="lb-next" onclick="event.stopPropagation(); shiftLightbox(1)">&#8250;</button>
+      <div class="lb-inner" onclick="event.stopPropagation()">
+        <img id="lbImg" src="" alt="Result" />
+        <div id="lbCaption" class="lb-caption"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS SECTION STYLES -->
+  <style>
+    .results { background: var(--cream-dark); }
+    .results-inner { max-width: 1200px; margin: 0 auto; }
+    .results-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1.5rem;
+    }
+
+    /* Upload / Clear controls */
+    .gallery-controls { display: flex; gap: 0.75rem; align-items: center; }
+    .upload-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-deep);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: none;
+      font-family: var(--font-body);
+    }
+    .upload-btn:hover { background: var(--green-mid); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,71,49,0.25); }
+    .upload-btn-lg {
+      padding: 13px 28px;
+      font-size: 0.95rem;
+      margin-top: 1.25rem;
+    }
+    .clear-btn {
+      background: transparent;
+      border: 1.5px solid rgba(180,60,60,0.35);
+      color: #c0392b;
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-body);
+      transition: all 0.2s;
+    }
+    .clear-btn:hover { background: #fee2e2; border-color: #c0392b; }
+
+    /* Placeholder */
+    .gallery-placeholder {
+      text-align: center;
+      padding: 72px 24px;
+      border: 2px dashed rgba(64,145,108,0.25);
+      border-radius: 24px;
+      background: rgba(255,255,255,0.5);
+    }
+    .placeholder-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+    .gallery-placeholder h3 { font-family: var(--font-display); font-size: 1.5rem; color: var(--text-dark); margin-bottom: 0.6rem; }
+    .gallery-placeholder p { color: var(--text-light); font-size: 0.92rem; line-height: 1.7; }
+
+    /* ── MASONRY GRID ──
+       CSS columns = true masonry: images keep their natural ratio,
+       column count adjusts automatically, no fixed heights */
+    .gallery-grid {
+      columns: 3 280px;   /* 3 columns on wide screens, auto-reduces on smaller */
+      column-gap: 14px;
+    }
+    .gallery-item {
+      break-inside: avoid;          /* never split an image across columns */
+      margin-bottom: 14px;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--cream);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .gallery-item:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.16); }
+    .gallery-item img {
+      width: 100%;
+      height: auto;         /* ← key: image sets its OWN height from its natural pixels */
+      display: block;
+      border-radius: 14px;
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover img { transform: scale(1.03); }
+
+    /* Hover overlay */
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,71,49,0.75) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 14px;
+      display: flex; align-items: flex-end; padding: 16px;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .overlay-zoom {
+      color: white; font-size: 0.8rem; font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .overlay-zoom svg { opacity: 0.9; }
+
+    /* Remove button on each image */
+    .gallery-remove {
+      position: absolute; top: 10px; right: 10px;
+      width: 28px; height: 28px;
+      background: rgba(0,0,0,0.55);
+      border: none; border-radius: 50%;
+      color: white; font-size: 0.85rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.2s;
+      line-height: 1;
+    }
+    .gallery-item:hover .gallery-remove { opacity: 1; }
+
+    /* Count badge */
+    .gallery-count {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,0.92);
+      align-items: center; justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+    .lightbox.open { display: flex; }
+    .lb-inner {
+      max-width: 90vw; max-height: 90vh;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .lb-inner img {
+      max-width: 90vw; max-height: 82vh;
+      width: auto; height: auto;   /* ← natural size, constrained to viewport */
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+    }
+    .lb-caption {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.82rem;
+      margin-top: 12px;
+      text-align: center;
+    }
+    .lb-close {
+      position: fixed; top: 20px; right: 24px;
+      background: rgba(255,255,255,0.12); border: none;
+      color: white; font-size: 1.2rem; width: 40px; height: 40px;
+      border-radius: 50%; cursor: pointer; transition: background 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-close:hover { background: rgba(255,255,255,0.25); }
+    .lb-prev, .lb-next {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.1); border: none;
+      color: white; font-size: 2.5rem; width: 52px; height: 52px;
+      border-radius: 50%; cursor: pointer; transition: background 0.2s;
+      display: flex; align-items: center; justify-content: center;
+      line-height: 1;
+    }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-prev:hover, .lb-next:hover { background: rgba(255,255,255,0.22); }
+
+    @media (max-width: 700px) {
+      .gallery-grid { columns: 2 160px; }
+      .results-header { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 420px) {
+      .gallery-grid { columns: 1; }
+    }
+  </style>
+
+  <!-- GALLERY JAVASCRIPT -->
+  <script>
+    let galleryImages = [];   // { src, name } objects
+    let lightboxIndex = 0;
+
+    function addImages(event) {
+      const files = Array.from(event.target.files);
+      if (!files.length) return;
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const imgObj = { src: e.target.result, name: file.name };
+          galleryImages.push(imgObj);
+          renderGallery();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // reset input so same file can be re-added if needed
+      event.target.value = '';
+    }
+
+    function renderGallery() {
+      const grid        = document.getElementById('galleryGrid');
+      const placeholder = document.getElementById('galleryPlaceholder');
+      const countEl     = document.getElementById('galleryCount');
+
+      if (galleryImages.length === 0) {
+        grid.style.display        = 'none';
+        placeholder.style.display = 'block';
+        countEl.style.display     = 'none';
+        return;
+      }
+
+      placeholder.style.display = 'none';
+      grid.style.display        = 'block';
+      countEl.style.display     = 'block';
+
+      grid.innerHTML = '';
+      galleryImages.forEach((img, index) => {
+        const item = document.createElement('div');
+        item.className = 'gallery-item reveal visible';
+
+        item.innerHTML = `
+          <img src="${img.src}" alt="Result ${index + 1}" loading="lazy"
+               onclick="openLightbox(${index})" />
+          <div class="gallery-overlay" onclick="openLightbox(${index})">
+            <div class="overlay-zoom">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              View Full
+            </div>
+          </div>
+          <button class="gallery-remove" onclick="event.stopPropagation(); removeImage(${index})" title="Remove">✕</button>
+        `;
+
+        grid.appendChild(item);
+      });
+
+      const word = galleryImages.length === 1 ? 'image' : 'images';
+      countEl.textContent = `Showing ${galleryImages.length} result ${word} · Click any image to view full size`;
+    }
+
+    function removeImage(index) {
+      galleryImages.splice(index, 1);
+      renderGallery();
+    }
+
+    function clearGallery() {
+      if (galleryImages.length === 0) return;
+      if (!confirm(`Remove all ${galleryImages.length} image(s)?`)) return;
+      galleryImages = [];
+      renderGallery();
+    }
+
+    // ── Lightbox ──────────────────────────────────────────────────────────────
+    function openLightbox(index) {
+      lightboxIndex = index;
+      updateLightbox();
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function shiftLightbox(dir) {
+      lightboxIndex = (lightboxIndex + dir + galleryImages.length) % galleryImages.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const img = galleryImages[lightboxIndex];
+      document.getElementById('lbImg').src = img.src;
+      document.getElementById('lbCaption').textContent =
+        `${lightboxIndex + 1} / ${galleryImages.length}  ·  ${img.name}`;
+    }
+
+    // Keyboard navigation for lightbox
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('lightbox');
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape')      closeLightbox();
+      if (e.key === 'ArrowRight')  shiftLightbox(1);
+      if (e.key === 'ArrowLeft')   shiftLightbox(-1);
+    });
+  </script>
+
+  <!-- WHY US -->
+  <section class="why" id="why">
+    <div class="why-inner">
+      <div class="why-grid">
+        <div class="reveal">
+          <div class="section-label">Why Choose Us</div>
+          <h2 class="section-title">Your health goals, our mission</h2>
+          <p class="section-sub">We don't believe in shortcuts or crash diets. We believe in science, consistency, and personalised care.</p>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-num">01</div>
+              <div>
+                <h4>Evidence-Based Approach</h4>
+                <p>All our diet plans and supplement recommendations are rooted in nutritional science and clinical research.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">02</div>
+              <div>
+                <h4>Authorised Herbalife Distributor</h4>
+                <p>We are officially registered distributors. You get 100% genuine products, not counterfeits.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">03</div>
+              <div>
+                <h4>Ongoing Support</h4>
+                <p>We check in with you regularly, adjust your plan as your body changes, and motivate you throughout.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-num">04</div>
+              <div>
+                <h4>Local & Accessible</h4>
+                <p>Walk into our Zirakpur centre or call us — real humans, real conversations, no bots.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="why-visual reveal">
+          <h3>Our Impact in Numbers</h3>
+          <div class="why-stats">
+            <div class="why-stat">
+              <div class="why-stat-num">500+</div>
+              <div class="why-stat-label">Happy Clients</div>
+            </div>
+            <div class="why-stat">
+              <div class="why-stat-num">8+</div>
+              <div class="why-stat-label">Years in Business</div>
+            </div>
+            <div class="why-stat">
+              <div class="why-stat-num">95%</div>
+              <div class="why-stat-label">Client Satisfaction</div>
+            </div>
+            <div class="why-stat">
+              <div class="why-stat-num">10+</div>
+              <div class="why-stat-label">Conditions Managed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div class="reveal">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Start Your Journey Today</h2>
+        <p class="section-sub">Book a free consultation, enquire about our products, or just say hello. We'd love to hear from you.</p>
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Visit Us</h4>
+              <p>BalancedBites, Zirakpur City, Zirakpur, Punjab, India</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Call Us</h4>
+              <a href="tel:+9198726 68677">+91 98726 68677</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <h4>Email Us</h4>
+              <a href="mailto:info@balancedbites.in">info@balancedbites.in</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Mon–Sat: 9:00 AM – 7:00 PM<br>Sunday: 10:00 AM – 2:00 PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h3>Book a Free Consultation</h3>
+
+        <!-- Success / Error banners (hidden by default) -->
+        <div id="form-success" style="display:none; background:#d1fae5; border:1px solid #6ee7b7; border-radius:10px; padding:14px 18px; margin-bottom:1.25rem; color:#065f46; font-size:0.9rem; font-weight:500;">
+          ✅ Your booking request was sent! We'll contact you within 24 hours.
+        </div>
+        <div id="form-error" style="display:none; background:#fee2e2; border:1px solid #fca5a5; border-radius:10px; padding:14px 18px; margin-bottom:1.25rem; color:#991b1b; font-size:0.9rem; font-weight:500;">
+          ❌ Something went wrong. Please call us directly at +91 98726 68677.
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input id="firstName" type="text" placeholder="Priya" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input id="lastName" type="text" placeholder="Sharma" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input id="phone" type="tel" placeholder="+91 65 43210" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input id="email" type="email" placeholder="priya@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="service">I'm interested in *</label>
+          <select id="service" required>
+            <option value="">Select a service</option>
+            <option>Weight Loss Program</option>
+            <option>Dietitian Consultation</option>
+            <option>Herbalife Products</option>
+            <option>Diabetes / PCOS Diet Plan</option>
+            <option>Sports Nutrition</option>
+            <option>Family Wellness</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message (Optional)</label>
+          <textarea id="message" placeholder="Tell us briefly about your health goals..."></textarea>
+        </div>
+        <button class="form-submit" id="submitBtn" onclick="handleSubmit(event)">Send Booking Request ✦</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Balanced<span>Bites</span></a>
+        <p>Zirakpur's trusted nutrition & wellness centre. Certified dietitians, authentic Herbalife products, and personalised health programs.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" title="Facebook">f</a>
+          <a href="#" class="social-btn" title="Instagram">in</a>
+          <a href="#" class="social-btn" title="WhatsApp">W</a>
+          <a href="#" class="social-btn" title="YouTube">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Weight Management</a></li>
+          <li><a href="#services">Dietitian Consult</a></li>
+          <li><a href="#services">Sports Nutrition</a></li>
+          <li><a href="#services">Health Conditions</a></li>
+          <li><a href="#services">Family Wellness</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#products">Formula 1 Shake</a></li>
+          <li><a href="#products">Herbal Tea</a></li>
+          <li><a href="#products">Protein Mix</a></li>
+          <li><a href="#products">Vitamins</a></li>
+          <li><a href="#products">Aloe Drink</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">Zirakpur City, Punjab</a></li>
+          <li><a href="tel:+919872668677">+91 98726 68677</a></li>
+          <li><a href="mailto:info@balancedbites.in">info@balancedbites.in</a></li>
+          <li><a href="#">Mon–Sat: 9 AM – 7 PM</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 BalancedBites, Zirakpur. All rights reserved.</p>
+      <p>Website by <a href="#">BalancedBites Digital</a> · <a href="#">Privacy Policy</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── FORM SUBMIT via EmailJS ──────────────────────────────────────────────
+    // ✅ STEP 2: Replace these two values with yours from emailjs.com
+    const EMAILJS_SERVICE_ID  = "YOUR_SERVICE_ID";   // e.g. "service_abc123"
+    const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";  // e.g. "template_xyz456"
+
+    function handleSubmit(e) {
+      e.preventDefault();
+
+      // --- Read field values ---
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName  = document.getElementById('lastName').value.trim();
+      const phone     = document.getElementById('phone').value.trim();
+      const email     = document.getElementById('email').value.trim();
+      const service   = document.getElementById('service').value;
+      const message   = document.getElementById('message').value.trim();
+
+      // --- Basic validation ---
+      if (!firstName || !lastName || !phone || !email || !service) {
+        document.getElementById('form-error').style.display = 'block';
+        document.getElementById('form-error').textContent = '⚠️ Please fill in all required fields.';
+        document.getElementById('form-success').style.display = 'none';
+        return;
+      }
+
+      // --- Button loading state ---
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+
+      // --- EmailJS send ---
+      // These keys must match the variable names in your EmailJS email template
+      const templateParams = {
+        from_name:    firstName + ' ' + lastName,
+        first_name:   firstName,
+        last_name:    lastName,
+        phone:        phone,
+        reply_to:     email,
+        service_type: service,
+        message:      message || '(No message provided)',
+        submitted_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+      };
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+        .then(() => {
+          document.getElementById('form-success').style.display = 'block';
+          document.getElementById('form-error').style.display   = 'none';
+          btn.textContent = '✅ Request Sent!';
+          btn.style.background = '#40916c';
+          // Clear form
+          ['firstName','lastName','phone','email','service','message'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+          });
+          setTimeout(() => {
+            btn.textContent = 'Send Booking Request ✦';
+            btn.style.background = '';
+            btn.disabled = false;
+            btn.style.opacity = '1';
+          }, 4000);
+        })
+        .catch((err) => {
+          console.error('EmailJS error:', err);
+          document.getElementById('form-error').style.display   = 'block';
+          document.getElementById('form-error').textContent     = '❌ Failed to send. Please call us at +91 98726 68677.';
+          document.getElementById('form-success').style.display = 'none';
+          btn.textContent = 'Send Booking Request ✦';
+          btn.disabled = false;
+          btn.style.opacity = '1';
+        });
+    }
+
+    // Smooth nav close on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
